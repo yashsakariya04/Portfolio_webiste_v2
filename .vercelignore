@@ -1,0 +1,9 @@
+tmp/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+*.zip
+.env*
+CASE-STUDY-REVIEW.md
+AGENTS.md

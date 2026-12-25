@@ -1,0 +1,513 @@
+.overview .hero {
+  min-height: 0;
+  padding: clamp(25px, 3.5vh, 42px) 0;
+}
+.overview .intro {
+  width: 59%;
+}
+.overview .hero h1 {
+  font-size: clamp(48px, 5.1vw, 72px);
+  margin: 9px 0 5px;
+}
+.overview .blurb {
+  max-width: 32em;
+  font-size: clamp(16px, 1.27vw, 18px);
+  line-height: 1.45;
+  margin: 12px 0 18px;
+}
+.overview .buttons .btn {
+  min-height: 44px;
+}
+.overview .socials {
+  padding-left: 17px;
+  border-left: 1px solid var(--line);
+  margin-left: 5px;
+  gap: 8px;
+}
+.overview .socials a {
+  height: 32px;
+}
+.overview .portrait {
+  right: 1%;
+  width: 40%;
+}
+.metrics {
+  display: flex;
+  align-items: center;
+  margin-top: 21px;
+  gap: clamp(12px, 1.7vw, 24px);
+}
+.metrics a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.metrics a + a {
+  padding-left: clamp(12px, 1.7vw, 24px);
+  border-left: 1px solid #d4deef;
+}
+.metrics strong {
+  font-size: clamp(21px, 2.05vw, 31px);
+  font-weight: 665;
+  letter-spacing: -0.052em;
+  line-height: 1.1;
+}
+.metrics p {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.23;
+  max-width: 8.2em;
+}
+.metrics a:hover strong {
+  color: var(--accent);
+}
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.profile-links a {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 19px;
+  box-shadow: 0 3px 10px #23477004;
+}
+.profile-links a:hover {
+  color: var(--accent);
+  border-color: #a8bdf0;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px #18346b0b;
+}
+.profile-links a > span {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  flex: none;
+  border-radius: 11px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.profile-links strong {
+  letter-spacing: -0.026em;
+  font-size: 17px;
+  font-weight: 620;
+}
+.profile-links p {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.profile-links a > svg {
+  margin-left: auto;
+  color: var(--accent);
+}
+.overview #selected {
+  padding-top: 32px;
+  scroll-margin-top: -12px;
+}
+.overview .section-head {
+  margin-bottom: 16px;
+}
+.overview .section-head h2 {
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+.overview .section-head .link {
+  padding: 8px 13px;
+  border: 1px solid #d5e1ff;
+  background: #eef3ff;
+  border-radius: 9px;
+}
+.overview .section-head .link:hover {
+  background: #e1ebff;
+  text-decoration: none;
+}
+.overview .cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.overview .cover {
+  aspect-ratio: 2.64;
+  flex: none;
+}
+.overview .cover span {
+  top: 11px;
+  right: 11px;
+  width: 30px;
+  height: 30px;
+}
+.overview .card-body {
+  padding: 16px 17px 18px;
+}
+.overview .card h3 {
+  font-size: clamp(17px, 1.48vw, 21px);
+  margin: 0 0 7px;
+}
+.overview .card p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+.overview .tags {
+  gap: 5px;
+}
+.overview .tags span {
+  font-size: 12px;
+  padding: 4px 7px;
+}
+.more-projects {
+  margin-top: 48px;
+}
+.more-projects > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.more-projects h3 {
+  margin: 14px 0;
+  font-size: 19px;
+}
+.more-projects section a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.more-projects section a:hover {
+  color: var(--accent);
+}
+.more-projects section svg {
+  color: var(--accent);
+}
+@media (min-width: 931px) and (max-height: 820px) {
+  .overview .hero {
+    padding: 20px 0;
+  }
+  .overview .hero h1 {
+    font-size: min(4.85vw, 66px);
+  }
+  .overview .blurb {
+    margin: 10px 0 15px;
+  }
+  .metrics {
+    margin-top: 17px;
+  }
+  .profile-links a {
+    padding-block: 11px;
+  }
+  .overview #selected {
+    padding-top: 20px;
+  }
+  .overview .section-head {
+    margin-bottom: 12px;
+  }
+  .overview .cover {
+    aspect-ratio: 3.15;
+  }
+  .overview .card-body {
+    padding: 14px 15px;
+  }
+}
+@media (max-width: 1100px) {
+  .profile-links a {
+    padding: 12px;
+    gap: 9px;
+  }
+  .profile-links p {
+    font-size: 12px;
+  }
+  .profile-links,
+  .overview .cards {
+    gap: 12px;
+  }
+  .metrics p {
+    font-size: 13px;
+  }
+  .overview .socials {
+    padding-left: 10px;
+    gap: 2px;
+    margin-left: 0;
+  }
+  .overview .card-body {
+    padding: 13px;
+  }
+}
+@media (max-width: 930px) {
+  .overview .socials {
+    display: none;
+  }
+  .overview .hero h1 {
+    font-size: 6vw;
+  }
+  .profile-links a > span {
+    width: 33px;
+    height: 33px;
+  }
+  .profile-links p {
+    display: none;
+  }
+  .metrics {
+    gap: 12px;
+  }
+  .metrics a + a {
+    padding-left: 12px;
+  }
+  .metrics p {
+    font-size: 12px;
+  }
+  .metrics a {
+    gap: 6px;
+  }
+  .overview .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .overview .card {
+    flex-direction: row;
+  }
+  .overview .cover {
+    width: 27%;
+    aspect-ratio: auto;
+  }
+  .overview .cover span,
+  .overview .card .tags {
+    display: none;
+  }
+  .overview .card p {
+    margin: 0;
+  }
+  .more-projects > div:last-child {
+    gap: 20px;
+  }
+}
+@media (max-width: 740px) {
+  .overview .hero {
+    padding: 21px 0 17px;
+  }
+  .overview .intro {
+    width: 100%;
+  }
+  .overview .portrait {
+    width: 28%;
+    right: 1%;
+    top: 22px;
+  }
+  .overview .hero h1 {
+    font-size: min(8.8vw, 52px);
+    margin: 10px 0 6px;
+  }
+  .overview .blurb {
+    max-width: none;
+    font-size: 15px;
+    margin: max(14px, calc(28vw - 88px)) 0 14px;
+  }
+  .overview .buttons {
+    gap: 8px;
+  }
+  .overview .buttons .btn {
+    flex: 1;
+    white-space: nowrap;
+    padding: 0 6px;
+  }
+  .metrics {
+    margin-top: 17px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .metrics a {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+  .metrics a + a {
+    padding: 0;
+  }
+  .metrics p {
+    font-size: 12px;
+    max-width: 7.8em;
+  }
+  .metrics strong {
+    font-size: 23px;
+  }
+  .profile-links {
+    gap: 7px;
+  }
+  .profile-links a {
+    padding: 10px 4px;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 10px;
+  }
+  .profile-links a > span {
+    display: none;
+  }
+  .profile-links a > svg {
+    width: 15px;
+    margin: 0;
+  }
+  .profile-links strong {
+    font-size: 14px;
+  }
+  .overview #selected {
+    padding-top: 21px;
+  }
+  .overview .section-head {
+    margin-bottom: 12px;
+  }
+  .overview .section-head h2 {
+    font-size: clamp(18px, 5.2vw, 24px);
+  }
+  .overview .section-head .link {
+    font-size: 13px;
+    padding: 8px;
+    gap: 3px;
+  }
+  .overview .card {
+    flex-direction: column;
+    border-radius: 13px;
+  }
+  .overview .cover {
+    width: 100%;
+    height: clamp(54px, 14.5vw, 90px);
+  }
+  .overview .cover span {
+    display: grid;
+    right: 6px;
+    top: 6px;
+    width: 22px;
+    height: 22px;
+  }
+  .overview .cover span svg {
+    width: 15px;
+  }
+  .overview .card h3 {
+    font-size: clamp(14px, 3.95vw, 18px);
+    margin: 0;
+  }
+  .overview .card-body {
+    padding: 11px;
+  }
+  .overview .card p {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .more-projects > div:last-child {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 540px) {
+  .overview .card p {
+    display: none;
+  }
+  .overview .card-body {
+    justify-content: center;
+  }
+  .overview .cards {
+    gap: 10px;
+  }
+}
+@media (max-width: 375px) {
+  .overview .section-head h2 {
+    font-size: 17px;
+  }
+  .overview .section-head .link {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  .profile-links strong {
+    font-size: 13px;
+  }
+  .profile-links a {
+    gap: 1px;
+  }
+  .overview .blurb {
+    font-size: 14px;
+  }
+  .overview .card-body {
+    padding: 9px;
+  }
+}
+@media (min-width: 741px) {
+  .overview .portrait {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .overview .photo {
+    min-height: 0;
+    min-width: 0;
+  }
+}
+@media (min-width: 931px) and (max-height: 820px) {
+  .overview .card .tags {
+    display: none;
+  }
+  .overview .card p {
+    margin: 0;
+  }
+}
+@media (min-width: 931px) and (max-height: 750px) {
+  .overview .hero {
+    padding: 15px 0;
+  }
+  .overview .hero h1 {
+    font-size: clamp(46px, 4.3vw, 59px);
+  }
+  .overview .blurb {
+    margin: 7px 0 12px;
+    font-size: 16px;
+  }
+  .metrics {
+    margin-top: 12px;
+  }
+  .overview #selected {
+    padding-top: 13px;
+  }
+  .overview .cover {
+    height: 74px;
+  }
+  .overview .card-body {
+    padding-block: 11px;
+  }
+}
+@media (max-width: 540px) {
+  .overview .card h3 {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 540px) and (max-height: 760px) {
+  .overview .hero {
+    padding: 14px 0;
+  }
+  .overview .portrait {
+    top: 14px;
+  }
+  .overview .blurb {
+    margin: 10px 0 11px;
+  }
+  .metrics {
+    margin-top: 11px;
+  }
+  .overview #selected {
+    padding-top: 11px;
+  }
+  .overview .section-head {
+    margin-bottom: 8px;
+  }
+  .overview .cards {
+    gap: 8px;
+  }
+  .overview .cover {
+    height: 42px;
+  }
+  .overview .card-body {
+    padding: 7px 9px;
+  }
+}
