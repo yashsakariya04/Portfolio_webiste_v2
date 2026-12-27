@@ -1,53 +1,30 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { useState, useRef } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { nav, profile } from "@/lib/profile";
 export default function Header() {
-  const path = usePathname(),
-    [open, setOpen] = useState(false),
-    toggle = useRef<HTMLButtonElement>(null);
-  function close() {
-    setOpen(false);
-  }
+  const path = usePathname();
   return (
-    <header
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) close();
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && open) {
-          close();
-          toggle.current?.focus();
-        }
-      }}
-    >
+    <header>
       <div className="wrap bar">
-        <Link href="/" className="brand" onClick={close}>
+        <Link href="/" className="brand">
           <span aria-hidden="true" />
           {profile.name}
         </Link>
         <div className="tools">
-          <Link className="btn dark" href="/contact" onClick={close}>
-            Get in touch <ArrowUpRight size={17} />
-          </Link>
-          <button
-            ref={toggle}
-            className="toggle"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="menu"
-            onClick={() => setOpen(!open)}
+          <Link
+            className="btn dark"
+            href="/contact"
+            aria-current={path === "/contact" ? "page" : undefined}
           >
-            {open ? <X /> : <Menu />}
-          </button>
+            Get in touch <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
         </div>
-        <nav id="menu" className={open ? "open" : ""} aria-label="Main">
+        <nav aria-label="Main">
           {nav.map(([text, href]) => (
             <Link
               key={href}
-              onClick={close}
               href={href}
               aria-current={
                 (href === "/" ? path === "/" : path.startsWith(href))

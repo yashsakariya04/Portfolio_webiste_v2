@@ -10,6 +10,7 @@ export type Project = (
   check?: string;
   topics: string[];
   highlight?: string;
+  featuredStack?: string[];
   summary: string;
   stack: string[];
   problem: string;
@@ -25,6 +26,7 @@ export const projects: Project[] = [
     slug: "market-intelligence-os",
     name: "Market Intelligence OS",
     highlight: "AI research and competitor reports with source citations.",
+    featuredStack: ["Graph RAG", "PostgreSQL", "Gemini"],
     focus: "Agricultural market intelligence",
     kind: "Professional",
     summary:
@@ -82,6 +84,7 @@ export const projects: Project[] = [
     slug: "tenderos",
     name: "TenderOS",
     highlight: "Recovered 2,912+ missed tenders and automated bid screening.",
+    featuredStack: ["OCR", "LLMs", "PostgreSQL"],
     focus: "AI tender & procurement",
     kind: "Professional",
     summary:
@@ -516,6 +519,8 @@ export const projects: Project[] = [
     name: "AI Action Assistant",
     focus: "Agent tools",
     kind: "Internship",
+    stage: "Deployed",
+    featuredStack: ["Python", "FastAPI", "MCP"],
     repo: "Ai-action-assistant",
     summary:
       "Deployed an assistant with approval steps for email and calendar actions.",
@@ -532,10 +537,10 @@ export const projects: Project[] = [
       "Users wanted to search the web, send email and book meetings in plain language while retaining control over external actions.",
     flow: [
       "Request",
-      "Model routing",
-      "Tool selection",
-      "Action approval",
-      "Execution",
+      "Plan & select tool",
+      "Validate inputs",
+      "Review & approve",
+      "Execute action",
     ],
     decision:
       "Confirmation adds a step before sending a message or scheduling a meeting. It gives users a chance to catch an incorrect recipient or time.",
@@ -550,7 +555,7 @@ export const projects: Project[] = [
       ],
       [
         "Backend",
-        "I built the FastAPI service, added approval before external actions and exposed nine MCP tools for Claude Desktop and Cursor.",
+        "I built the FastAPI service and exposed nine MCP tools for Claude Desktop and Cursor. The action controller validates fields such as recipients and dates before the user approves a send or calendar action.",
       ],
       [
         "Deployment",
@@ -636,6 +641,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hrms",
+    stage: "Backend project",
     name: "HRMS Check-In/Out Backend",
     focus: "Backend services",
     kind: "Personal",
@@ -661,6 +667,7 @@ export const projects: Project[] = [
   },
   {
     slug: "justice-ai",
+    stage: "Prototype",
     name: "JusticeAI",
     focus: "Multi-agent systems",
     kind: "Personal",
@@ -686,6 +693,7 @@ export const projects: Project[] = [
   },
   {
     slug: "road-damage",
+    stage: "Camera-tested model",
     name: "Road Damage Detection",
     focus: "Computer vision",
     kind: "Personal",
@@ -709,6 +717,7 @@ export const projects: Project[] = [
   },
   {
     slug: "code-review",
+    stage: "Local tool",
     name: "Local AI Code Review",
     kind: "Personal",
     repo: "git-lrc-agent",
@@ -732,6 +741,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rag-pipeline",
+    stage: "Demo",
     name: "RAG Pipeline Demo",
     kind: "Personal",
     repo: "Rag-pipeline-demo",
@@ -787,6 +797,7 @@ export const projects: Project[] = [
   },
   {
     slug: "anihealth",
+    stage: "Educational project",
     name: "AniHealth AI",
     kind: "Personal",
     repo: "Animal-Health-Classifier-Website",
@@ -805,6 +816,7 @@ export const projects: Project[] = [
   },
   {
     slug: "image-classifier",
+    stage: "Experiment",
     name: "Cattle Image Classification",
     kind: "Personal",
     repo: "Cow-Lumpy-Disease-Detection",

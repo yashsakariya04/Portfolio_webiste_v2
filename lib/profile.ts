@@ -23,11 +23,15 @@ export const nav = [
   ["About", "/about"],
 ] as const;
 export const metrics = [
-  { amount: "6", text: "Business platforms", href: "/work/professional" },
+  { amount: "6", text: "Platforms built in 2026", href: "/experience" },
   {
     amount: "2,912+",
     text: "Tenders recovered",
     href: "/work/tenderos",
   },
-  { amount: "~98%", text: "Workflow cost reduction", href: "/work/sales-os" },
+  {
+    amount: "~98%",
+    text: "Sales workflow cost reduction",
+    href: "/work/sales-os",
+  },
 ];

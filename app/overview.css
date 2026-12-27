@@ -404,12 +404,6 @@
   }
 }
 @media (max-width: 540px) {
-  .overview .card p {
-    display: none;
-  }
-  .overview .card-body {
-    justify-content: center;
-  }
   .overview .cards {
     gap: 10px;
   }
@@ -503,9 +497,6 @@
   }
   .overview .cards {
     gap: 8px;
-  }
-  .overview .cover {
-    height: 42px;
   }
   .overview .card-body {
     padding: 7px 9px;

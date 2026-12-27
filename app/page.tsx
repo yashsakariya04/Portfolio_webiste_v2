@@ -11,8 +11,14 @@ import Portrait from "@/components/Portrait";
 import Lifecycle from "@/components/Lifecycle";
 import { profile, metrics } from "@/lib/profile";
 import { projects } from "@/lib/projects";
+import { pageMetadata } from "@/lib/metadata";
 import "./overview.css";
 
+export const metadata = pageMetadata(
+  "Yash Sakariya | AI Solution Architect & Forward Deployed Engineer",
+  "Yash Sakariya builds AI agents, retrieval systems and backend applications with clients at Pucho.ai in Gujarat, India. Explore 23 engineering projects and download his Resume.",
+  "/",
+);
 const shortcuts = [
   {
     label: "Experience",
@@ -48,16 +54,13 @@ export default function Home() {
             <i />
             Available for AI opportunities
           </div>
-          <h1>
-            {profile.name}
-            <span>.</span>
-          </h1>
+          <h1>{profile.name}</h1>
           <p className="role">
             {profile.title} <b>/</b> {profile.role}
           </p>
           <p className="blurb">
-            At {profile.company}, I work with clients to design, build and
-            deploy AI agents, RAG applications and backend systems.
+            At {profile.company} in Gujarat, India, I turn client requirements
+            into AI agents, retrieval systems and backend applications.
           </p>
           <div className="buttons">
             <a href="#selected" className="btn">
@@ -98,6 +101,11 @@ export default function Home() {
           label={`View all ${projects.length} projects`}
         />
         <Cards items={projects.slice(0, featuredCount)} featured />
+        <div className="section-links">
+          <Link className="link" href="/work/ai-action-assistant">
+            AI Action Assistant case study <ArrowUpRight size={16} />
+          </Link>
+        </div>
       </section>
       <Lifecycle />
       <section className="more-projects">

@@ -13,6 +13,7 @@ import { Tags } from "@/components/Shared";
 import { ProjectScreen } from "@/components/Cover";
 import { Work } from "@/components/Work";
 import { profile } from "@/lib/profile";
+import { pageMetadata } from "@/lib/metadata";
 type Props = { params: Promise<{ slug: string }> };
 const groups = filters.slice(1);
 export const dynamicParams = false;
@@ -25,12 +26,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params,
     p = findProject(slug);
-  const title = p?.name ?? groups.find(([id]) => slug === id)?.[1] + " work";
-  return {
-    title,
-    description: p?.summary,
-    openGraph: { title: title + " | " + profile.name, description: p?.summary },
-  };
+  if (p) return pageMetadata(p.name, p.summary, "/work/" + slug);
+  const group = groups.find(([id]) => slug === id);
+  if (!group) notFound();
+  return pageMetadata(
+    `${group[1]} projects`,
+    `Browse Yash Sakariya’s portfolio projects in the ${group[1]} category.`,
+    "/work",
+  );
 }
 export default async function Detail({ params }: Props) {
   const { slug } = await params;
@@ -47,12 +50,23 @@ export default async function Detail({ params }: Props) {
       </Link>
       <div className="page-title">
         <Category project={p} />
-        <h1>
-          {p.name}
-          <span>.</span>
-        </h1>
+        <h1>{p.name}</h1>
         <p>{p.summary}</p>
+        <p className="case-role">
+          {p.kind === "Professional"
+            ? `${profile.title} / ${profile.role}`
+            : p.kind === "Internship"
+              ? "AI/ML Intern"
+              : p.focus}
+        </p>
         <Tags tags={p.stack} />
+        {p.repo && (
+          <div className="section-links">
+            <a className="link" href={profile.github + "/" + p.repo}>
+              View code on GitHub <ArrowUpRight size={17} />
+            </a>
+          </div>
+        )}
       </div>
       <ProjectScreen project={p} />
       <div className="split">
@@ -96,8 +110,23 @@ export default async function Detail({ params }: Props) {
           <p>{p.decision}</p>
           {p.check && (
             <>
-              <h3>What to test</h3>
+              <h3>Recommended checks</h3>
               <p>{p.check}</p>
+            </>
+          )}
+          {slug === "ai-action-assistant" && p.repo && (
+            <>
+              <h3>Code evidence</h3>
+              <p>
+                The public project documents field validation and an approval
+                step before irreversible actions.
+              </p>
+              <a
+                className="link"
+                href={profile.github + "/" + p.repo + "/tree/main/tests"}
+              >
+                Inspect MCP and terminal test files <ArrowUpRight size={16} />
+              </a>
             </>
           )}
         </section>
@@ -117,18 +146,17 @@ export default async function Detail({ params }: Props) {
         </Link>
       )}
       <div className="evidence">
-        {p.repo ? (
-          <a className="link" href={profile.github + "/" + p.repo}>
-            View code on GitHub <ArrowUpRight size={17} />
-          </a>
-        ) : p.kind !== "Personal" ? (
+        {!p.repo && p.kind !== "Personal" && (
           <span>
             <LockKeyhole size={16} />
             Client/company project — source private.
           </span>
-        ) : null}
+        )}
+        <Link className="link" href="/skills">
+          Explore skills <ArrowRight size={16} />
+        </Link>
         <a className="link" href={profile.resume} download>
-          Download résumé
+          Download Resume
         </a>
       </div>
       <Link className="link" href={"/work/" + next.slug}>

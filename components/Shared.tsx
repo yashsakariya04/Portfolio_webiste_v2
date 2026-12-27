@@ -45,7 +45,7 @@ export function Resume() {
   return (
     <a className="btn secondary" download href={profile.resume}>
       <Download size={17} />
-      Download résumé
+      Download Resume
     </a>
   );
 }
@@ -73,6 +73,13 @@ export function Cards({
           {p.overview && <p className="preview-impact">{p.outcome}</p>}
           <h3>Technology</h3>
           <Tags tags={p.stack} />
+          {p.repo && (
+            <div className="section-links">
+              <a className="link" href={profile.github + "/" + p.repo}>
+                View code on GitHub <ArrowUpRight size={16} />
+              </a>
+            </div>
+          )}
           {p.kind !== "Personal" && !p.repo && (
             <div className="private">
               <LockKeyhole size={15} />
@@ -87,7 +94,7 @@ export function Cards({
         {!featured && <Category project={p} />}
         <h3>{p.name}</h3>
         <p>{featured ? (p.highlight ?? p.summary) : p.summary}</p>
-        <Tags tags={p.stack.slice(0, 3)} />
+        <Tags tags={p.featuredStack ?? p.stack.slice(0, 3)} />
       </div>
     </ProjectPreview>
   ));
@@ -150,10 +157,7 @@ export function SectionHead({
 export function PageTitle({ title, desc }: { title: string; desc: string }) {
   return (
     <div className="page-title">
-      <h1>
-        {title}
-        <span>.</span>
-      </h1>
+      <h1>{title}</h1>
       <p>{desc}</p>
     </div>
   );

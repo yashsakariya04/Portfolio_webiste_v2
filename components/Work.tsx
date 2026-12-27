@@ -1,8 +1,16 @@
 import Link from "next/link";
-import { projects, filters } from "@/lib/projects";
+import { projects, filters, findProject } from "@/lib/projects";
 import { PageTitle, Cards } from "./Shared";
 export function Work({ type = "all" }: { type?: (typeof filters)[number][0] }) {
-  const list = projects.filter(
+  const assistant = findProject("ai-action-assistant");
+  const ordered = assistant
+    ? [
+        ...projects.slice(0, 4),
+        assistant,
+        ...projects.slice(4).filter((p) => p !== assistant),
+      ]
+    : projects;
+  const list = ordered.filter(
     (p) =>
       type === "all" ||
       p.kind.toLowerCase() === type ||
@@ -30,6 +38,14 @@ export function Work({ type = "all" }: { type?: (typeof filters)[number][0] }) {
         <h2 className="sr-only">Projects</h2>
         <Cards key={type} items={list} search />
       </section>
+      <div className="section-links">
+        <Link className="link" href="/experience">
+          See where I did this work
+        </Link>
+        <Link className="link" href="/skills">
+          Explore skills by area
+        </Link>
+      </div>
     </>
   );
 }

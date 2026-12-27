@@ -15,12 +15,13 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: {
-    default: "Yash Sakariya | AI Solution Architect",
+    default:
+      "Yash Sakariya | AI Solution Architect & Forward Deployed Engineer",
     template: "%s | Yash Sakariya",
   },
   description,
   openGraph: {
-    title: "Yash Sakariya | AI Solution Architect",
+    title: "Yash Sakariya | AI Solution Architect & Forward Deployed Engineer",
     description,
     type: "website",
   },
@@ -37,7 +38,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Header />
-        <main className="wrap" id="main">
+        <main className="wrap" id="main" tabIndex={-1}>
           {children}
         </main>
         <Footer />
@@ -49,7 +50,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: profile.name,
-              jobTitle: profile.title,
+              jobTitle: [profile.title, profile.role],
+              url: new URL("/", origin).href,
               sameAs: [profile.github, profile.linkedin],
               worksFor: { "@type": "Organization", name: profile.company },
             }),

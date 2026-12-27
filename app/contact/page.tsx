@@ -2,7 +2,12 @@ import { profile } from "@/lib/profile";
 import { PageTitle, Resume } from "@/components/Shared";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import CopyEmail from "./CopyEmail";
-export const metadata = { title: "Contact" };
+import { pageMetadata } from "@/lib/metadata";
+export const metadata = pageMetadata(
+  "Contact",
+  "Contact Yash Sakariya about AI engineering, solution architecture and forward deployed engineering roles. Find his email, professional profiles and Resume.",
+  "/contact",
+);
 export default function Contact() {
   return (
     <div className="contact">

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { projects } from "../lib/projects";
-import { profile } from "../lib/profile";
+import { nav, origin, profile } from "../lib/profile";
 const routes = [
   "/",
   "/work",
@@ -18,25 +18,64 @@ const routes = [
   "/work/fullstack",
   ...projects.map((p) => "/work/" + p.slug),
 ];
-for (const width of [320, 390, 768, 1024, 1366, 1920]) {
-  test("responsive pages at " + width, async ({ page }) => {
+for (const [width, height] of [
+  [320, 667],
+  [375, 812],
+  [390, 844],
+  [430, 932],
+  [768, 1024],
+  [820, 1180],
+  [1024, 768],
+  [1280, 800],
+  [1440, 900],
+  [844, 390],
+  [1180, 820],
+  [640, 450],
+]) {
+  test(`responsive pages at ${width} × ${height}`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 768 });
+    page.on("response", (response) => {
+      if (
+        response.status() >= 400 &&
+        response.url().startsWith("http://127.0.0.1:3040")
+      ) {
+        errors.push(`${response.status()} ${response.url()}`);
+      }
+    });
+    await page.setViewportSize({ width, height });
     for (const url of routes) {
       const resp = await page.goto(url);
       expect(resp?.status(), url).toBe(200);
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("h1")).not.toHaveText(/\.$/);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
         url,
       ).toBeLessThanOrEqual(width);
-      if (url === "/" && [390, 1366].includes(width)) {
-        await expect(page.locator(".metrics")).toBeInViewport({ ratio: 0.99 });
+      if (url === "/") {
+        if (width <= 930 && height > 500) {
+          const brand = await page.locator(".bar .brand").boundingBox();
+          const guide = await page.locator(".bot").boundingBox();
+          const contact = await page.locator(".bar .dark").boundingBox();
+          expect(brand!.x + brand!.width).toBeLessThanOrEqual(guide!.x);
+          expect(guide!.x + guide!.width).toBeLessThanOrEqual(contact!.x);
+        }
+        for (const [name] of nav) {
+          await expect(
+            page
+              .getByRole("navigation", { name: "Main", exact: true })
+              .getByRole("link", { name, exact: true }),
+          ).toBeInViewport({ ratio: 0.99 });
+        }
         await expect(
-          page.locator("main").getByText("Download résumé"),
+          page.locator("header").getByRole("link", { name: "Get in touch" }),
         ).toBeInViewport();
+        await expect(page.locator("#selected .card p").first()).toBeVisible();
+        await expect(
+          page.locator("main").getByText("Download Resume"),
+        ).toBeVisible();
       }
     }
     expect(errors).toEqual([]);
@@ -56,16 +95,20 @@ test("accessibility", async ({ page }) => {
       .toEqual([]);
   }
 });
-test("mobile menu, keyboard and skill links", async ({ page }) => {
+test("visible mobile navigation, skip link and keyboard skill links", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 650 });
   await page.goto("/");
-  const menu = page.locator(".toggle");
-  await menu.click();
-  await page.keyboard.press("Escape");
-  await expect(menu).toBeFocused();
-  await menu.click();
-  await page.locator("#menu").getByRole("link", { name: "Skills" }).click();
-  await expect(page.locator("#menu")).toBeHidden();
+  await page.getByRole("link", { name: "Skip to content" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+  const skills = page
+    .getByRole("navigation", { name: "Main", exact: true })
+    .getByRole("link", { name: "Skills" });
+  await skills.focus();
+  await page.keyboard.press("Enter");
+  await expect(skills).toHaveAttribute("aria-current", "page");
   await page.locator("summary").first().press("Enter");
   await page.getByText("Multilingual Voice AI Agents", { exact: true }).click();
   await expect(page.locator("h1")).toContainText(
@@ -104,7 +147,7 @@ test("contact and download", async ({ page, context }) => {
   await expect(phone).toBeVisible();
   await expect(phone).toHaveAttribute("href", "tel:+917016484630");
   const downloading = page.waitForEvent("download");
-  await page.locator("main").getByText("Download résumé").click();
+  await page.locator("main").getByText("Download Resume").click();
   const download = await downloading;
   expect(download.suggestedFilename()).toBe(profile.resume.slice(1));
   expect(await download.failure()).toBeNull();
@@ -129,6 +172,23 @@ test("links and site metadata", async ({ page, request }) => {
   ]);
   for (const route of routes) {
     await page.goto(route);
+    const canonical =
+      route.startsWith("/work/") &&
+      !projects.some((p) => "/work/" + p.slug === route)
+        ? "/work"
+        : route;
+    expect(
+      await page
+        .locator('link[rel="canonical"]')
+        .evaluate((link: HTMLLinkElement) => link.href),
+    ).toBe(new URL(canonical, origin).href);
+    await expect(
+      page.locator('meta[property="og:description"]'),
+    ).toHaveAttribute("content", /.+/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      /opengraph-image/,
+    );
     const paths = await page
       .locator("a")
       .evaluateAll((items) => items.map((a) => a.getAttribute("href") || ""));
@@ -258,7 +318,7 @@ test("guide shortcuts, dragging, Escape and reduced motion", async ({
   await shortcuts.getByText("Reset position").click();
   await bot.click();
   const file = page.waitForEvent("download");
-  await shortcuts.getByText("Download résumé").click();
+  await shortcuts.getByText("Download Resume").click();
   expect((await file).suggestedFilename()).toBe(profile.resume.slice(1));
   for (const [label, url] of [
     ["Explore my projects", "/work"],
@@ -321,8 +381,10 @@ test("home presents the priority projects and direct profile links", async ({
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height });
-    for (const title of await featured.locator("h3").all())
-      await expect(title).toBeInViewport({ ratio: 0.99 });
+    if (width >= 1280) {
+      for (const title of await featured.locator("h3").all())
+        await expect(title).toBeInViewport({ ratio: 0.99 });
+    }
     for (const item of await page.locator(".profile-links a").all())
       await expect(item).toBeInViewport({ ratio: 0.99 });
     const image = await page.locator(".photo").boundingBox();

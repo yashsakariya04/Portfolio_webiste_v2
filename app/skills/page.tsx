@@ -11,12 +11,27 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import Link from "next/link";
-export const metadata = { title: "Skills" };
+import { pageMetadata } from "@/lib/metadata";
+export const metadata = pageMetadata(
+  "Skills",
+  "Explore how Yash Sakariya applies Python, FastAPI, PostgreSQL, retrieval-augmented generation, agent orchestration, React and Docker in project work.",
+  "/skills",
+);
 const areas = [
   {
     title: "AI & agents",
     icon: BrainCircuit,
-    tags: ["LLMs", "AI agents", "LangGraph", "LangChain", "Gemini", "Groq"],
+    tags: [
+      "LLMs",
+      "Agent orchestration",
+      "Tool calling",
+      "Multi-agent systems",
+      "Voice AI",
+      "LangGraph",
+      "LangChain",
+      "Gemini",
+      "Groq",
+    ],
     ids: [
       "multilingual-voice-ai",
       "justice-ai",
@@ -27,19 +42,46 @@ const areas = [
   {
     title: "Backend & APIs",
     icon: CodeXml,
-    tags: ["Python", "FastAPI", "Flask", "MCP", "PostgREST", "JWT"],
+    tags: [
+      "Python",
+      "FastAPI",
+      "REST APIs",
+      "Model Context Protocol (MCP)",
+      "PostgREST",
+      "JWT",
+      "SQLAlchemy",
+      "Alembic",
+    ],
     ids: ["ai-action-assistant", "hrms", "sales-os"],
   },
   {
     title: "Data & retrieval",
     icon: Database,
-    tags: ["PostgreSQL", "RAG", "Graph RAG", "Embeddings", "Redis", "SQL"],
+    tags: [
+      "PostgreSQL",
+      "Supabase",
+      "Retrieval-augmented generation (RAG)",
+      "Graph RAG",
+      "Vector search",
+      "ChromaDB",
+      "Redis",
+      "Database migration",
+    ],
     ids: ["market-intelligence-os", "sales-os", "hrms", "rag-pipeline"],
   },
   {
     title: "Cloud & delivery",
     icon: Cloud,
-    tags: ["Docker", "Dokploy", "CI/CD", "AWS EC2", "RDS", "Git"],
+    tags: [
+      "Docker",
+      "CI/CD",
+      "AWS EC2",
+      "RDS",
+      "System design",
+      "Client requirement discovery",
+      "Technical documentation",
+      "Production debugging",
+    ],
     ids: ["ai-action-assistant", "market-intelligence-os"],
   },
   {

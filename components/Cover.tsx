@@ -36,12 +36,16 @@ export function Cover({ slug, featured }: { slug: string; featured: boolean }) {
       className={"cover tone" + (colors[slug] ?? slug.length % 3)}
     >
       <Image
-        unoptimized
         src={src}
         width={width}
         height={height}
         alt=""
         loading={featured ? "eager" : "lazy"}
+        sizes={
+          featured
+            ? "(max-width: 740px) 40vw, (max-width: 930px) 11vw, (max-width: 1250px) 20vw, 245px"
+            : "(max-width: 540px) 76vw, (max-width: 930px) 37vw, (max-width: 1250px) 25vw, 330px"
+        }
       />
       <span>
         <ArrowUpRight size={19} />

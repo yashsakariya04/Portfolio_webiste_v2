@@ -2,7 +2,12 @@ import { PageTitle, Resume } from "@/components/Shared";
 import Stack from "@/components/Stack";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-export const metadata = { title: "About" };
+import { pageMetadata } from "@/lib/metadata";
+export const metadata = pageMetadata(
+  "About",
+  "Meet Yash Sakariya, an AI Solution Architect in Gujarat, India. Read about his approach to client work, education at Ganpat University and community experience.",
+  "/about",
+);
 export default function About() {
   return (
     <>
@@ -53,6 +58,11 @@ export default function About() {
             village students through GVM Social Club.
           </p>
         </section>
+      </div>
+      <div className="section-links">
+        <Link className="link" href="/contact">
+          Get in touch <ArrowRight size={16} />
+        </Link>
       </div>
     </>
   );

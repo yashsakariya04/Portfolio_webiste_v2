@@ -6,7 +6,7 @@ import { profile } from "@/lib/profile";
 const items = [
   ["Explore my projects", "/work", BriefcaseBusiness],
   ["View skills", "/skills", Layers],
-  ["Download résumé", profile.resume, Download],
+  ["Download Resume", profile.resume, Download],
   ["Contact me", "/contact", Mail],
 ] as const;
 function Bot() {

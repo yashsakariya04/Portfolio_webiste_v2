@@ -60,7 +60,6 @@ h1 {
   font-weight: 660;
   letter-spacing: -0.055em;
 }
-h1 span,
 .link {
   color: var(--accent);
 }
@@ -209,9 +208,6 @@ footer .wrap,
   background: white;
   border-color: #7999e8;
   color: var(--accent);
-}
-.toggle {
-  display: none;
 }
 .hero {
   position: relative;
@@ -488,38 +484,39 @@ footer h2 {
   }
 }
 @media (max-width: 930px) {
+  html {
+    scroll-padding-top: 116px;
+  }
   .bar {
-    height: 67px;
-  }
-  .tools {
-    gap: 12px;
-  }
-  .toggle {
     display: grid;
-    place-items: center;
-    width: 40px;
-    height: 44px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 60px 44px;
+    height: auto;
+  }
+  .bar .brand {
+    justify-self: start;
+  }
+  .bar .dark {
+    width: 132px;
+    min-height: 44px;
+    padding-inline: 8px;
   }
   .bar nav {
-    display: none;
-    position: absolute;
-    inset: 100% 0 auto;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1.13fr 0.8fr 1.24fr 0.8fr 0.9fr;
+    position: static;
     transform: none;
-    height: auto;
-    border-radius: 0 0 14px 14px;
-    background: white;
-    box-shadow: 0 17px 26px #10244c13;
-    border: 1px solid var(--line);
-  }
-  .bar nav.open {
-    display: block;
+    gap: 0;
+    border-top: 1px solid var(--line);
   }
   .bar nav a {
-    height: 50px;
-    padding: 0 22px;
+    justify-content: center;
+    font-size: clamp(12px, 2.9vw, 14px);
+    min-height: 44px;
   }
-  .bar nav a[aria-current]:after {
-    display: none;
+  .bar nav a:focus-visible {
+    outline-offset: -4px;
   }
   .bar nav a:hover {
     background: var(--paper);
@@ -556,7 +553,7 @@ footer h2 {
     width: 90%;
   }
   .bar {
-    height: 62px;
+    grid-template-rows: 58px 44px;
   }
   .brand {
     font-size: 16px;
@@ -565,15 +562,19 @@ footer h2 {
   .brand span {
     width: 32px;
   }
-  .tools {
-    gap: 5px;
-    margin-right: -6px;
-  }
   .dark {
-    min-height: 38px;
+    min-height: 44px;
     font-size: 13px;
     padding: 0 12px;
     gap: 6px;
+  }
+  .bar .dark {
+    width: 108px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .bar .dark svg {
+    width: 14px;
   }
   .hero {
     display: block;
@@ -759,6 +760,14 @@ figure li {
 }
 .detail .page-title p {
   max-width: 760px;
+}
+.detail .case-role {
+  margin-top: 9px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.detail .page-title .section-links {
+  margin-top: 9px;
 }
 .detail .tags {
   margin-top: 18px;
@@ -1068,10 +1077,7 @@ body:has(.contact) footer .wrap:before {
 }
 @media (max-width: 365px) {
   .brand {
-    font-size: 0;
-  }
-  .tools {
-    gap: 12px;
+    font-size: 13px;
   }
   .filters a {
     font-size: 12px;
@@ -1653,14 +1659,14 @@ body:has(.card:hover) .hand {
 @media (max-width: 930px) {
   .bot {
     width: 44px;
-    top: 10px;
+    top: 7px;
     bottom: auto;
-    right: calc(4.5% + 190px);
+    right: calc(4.5% + 138px);
   }
   .guide aside {
-    top: 71px;
+    top: 111px;
     bottom: auto;
-    max-height: calc(100dvh - 90px);
+    max-height: calc(100dvh - 124px);
   }
 }
 @media (max-width: 740px) {
@@ -1668,27 +1674,46 @@ body:has(.card:hover) .hand {
     min-height: 0;
   }
   .bot {
-    top: 8px;
-    right: calc(5% + 169px);
+    right: calc(5% + 114px);
   }
 }
-@media (max-width: 415px) {
-  .brand {
-    font-size: 0;
+@media (max-width: 930px) and (max-height: 500px) {
+  html {
+    scroll-padding-top: 18px;
+  }
+  header {
+    position: relative;
   }
   .bot {
-    right: calc(5% + 167px);
+    inset: auto 8px 8px auto;
+  }
+  .guide aside {
+    top: auto;
+    bottom: 59px;
+    max-height: calc(100dvh - 73px);
   }
 }
-@media (max-width: 385px) {
-  .bot {
-    right: calc(5% + 165px);
-  }
+
+.filters a {
+  min-height: 44px;
 }
-@media (max-width: 365px) {
-  .bot {
-    right: calc(5% + 174px);
-  }
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 24px;
+}
+.section-links a {
+  min-height: 44px;
+  justify-content: flex-start;
+}
+.timeline-points {
+  margin: 12px 0 0;
+  padding-inline-start: 1.15em;
+  color: var(--sub);
+}
+.timeline-points li + li {
+  margin-top: 6px;
 }
 
 .mobile-contact {
